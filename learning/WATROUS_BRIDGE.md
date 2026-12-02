@@ -59,4 +59,6 @@ Time-sharing reaches the same memory budget by using the full-information strate
 
 ## Follow the complete route
 
+In the [tagged extension](../science/tagged-flags.md), the classical tag identifies an ensemble and is available at both sides of the receiver's compression step. Apply Watrous's entropy chain rules to the error string conditioned on the entire tag string. The mean conditional Holevo information uses a single dimension budget even when the instruments differ by class. For the attaining construction, apply quantum source compression separately within each class and use a single syndrome whose decoder knows the tags.
+
 The [30 milestones](MILESTONES.md) connect this example to the exact capacity for biased error priors. Follow the [converse](../science/converse.md) for the arbitrary joint early processor bound and the [achievability proof](../science/achievability.md) for the attaining instrument and code.

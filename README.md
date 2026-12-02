@@ -23,6 +23,10 @@ Here $`C(q)`$ counts logical qubits per channel use at vanishing error. For $`0\
 | Tune the measurement and compress the residual | $`0.20`$ | $`0.3803`$ |
 | Compress the unmeasured flags | $`0.4690`$ | $`0.4690`$ |
 
+### When the flag arrives with a quality tag
+
+A classical tag can identify which pure-state flag ensemble reached the receiver. The [tagged capacity theorem](science/tagged-flags.md) gives the exact allocation of a shared quantum memory across these classes, even when the sender cannot see the tags. For equally likely classes with overlaps 0.20 and 0.98 and fair errors, the receiver with tags and zero quantum storage can transmit 0.47364 logical qubits per use. With the same flags and the tags hidden, even unlimited storage gives only 0.31908 logical qubits per use.
+
 ## Read the science
 
 | Question | Scientific account |
@@ -32,6 +36,7 @@ Here $`C(q)`$ counts logical qubits per channel use at vanishing error. For $`0\
 | Why does the upper bound cover joint preprocessing? | [Converse](science/converse.md) |
 | How can a receiver attain the curve? | [Measurement, compression and correction](science/achievability.md) |
 | What can be checked at finite block length? | [Finite-block resources](science/finite-block.md) and [reproducibility](verification/README.md) |
+| How should memory be shared across flag classes? | [Tag-conditioned memory allocation](science/tagged-flags.md) |
 | Which ingredients come from prior work? | [Related work](science/related-work.md) and [bibliography](references/references.bib) |
 
 ## Learn the project

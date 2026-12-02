@@ -87,8 +87,7 @@ def check_optimal_effects(p, c, memory):
     )
 
 
-def check_random_instrument(amplitudes, p, c, quantum_dim, outcomes, hidden_dim, rng):
-    size = (amplitudes.shape[0]).bit_length() - 1
+def instrument_entropies(amplitudes, quantum_dim, outcomes, hidden_dim, rng):
     shape = (outcomes * hidden_dim * quantum_dim, amplitudes.shape[0])
     matrix = rng.normal(size=shape) + 1j * rng.normal(size=shape)
     isometry, _ = np.linalg.qr(matrix)
@@ -105,10 +104,105 @@ def check_random_instrument(amplitudes, p, c, quantum_dim, outcomes, hidden_dim,
             for weight, state in zip(weights, ensemble)
             if weight > 0
         )
+    return diagonal_entropy, flag_information
+
+
+def check_random_instrument(amplitudes, p, c, quantum_dim, outcomes, hidden_dim, rng):
+    size = amplitudes.shape[0].bit_length() - 1
+    diagonal_entropy, flag_information = instrument_entropies(
+        amplitudes, quantum_dim, outcomes, hidden_dim, rng
+    )
     rate = 1 - (diagonal_entropy - flag_information) / size
     information_bound = frontier(p, c, max(0, flag_information) / size)
     memory_bound = frontier(p, c, math.log2(quantum_dim) / size)
     return rate - min(information_bound, memory_bound)
+
+
+def bisect_increasing(function, target, high, low=0.0):
+    for _ in range(52):
+        midpoint = (low + high) / 2
+        if function(midpoint) < target:
+            low = midpoint
+        else:
+            high = midpoint
+    return (low + high) / 2
+
+
+def tagged_frontier(classes, memory):
+    thresholds = [flag_parameters(p, c)[2] for _, p, c in classes]
+    full = sum(weight * limit for (weight, _, _), limit in zip(classes, thresholds))
+
+    def allocation(loss):
+        budgets = []
+        for (_, p, c), limit in zip(classes, thresholds):
+            transverse, _, _ = flag_parameters(p, c)
+
+            def slope_loss(budget):
+                if budget == 0:
+                    return 0.0
+                radius = inverse_bloch_entropy(budget)
+                if radius == 1:
+                    return 0.0
+                longitudinal = math.sqrt(max(0.0, radius**2 - transverse**2))
+                from_origin = 1.0
+                if longitudinal > 1e-8:
+                    from_origin = math.atanh(longitudinal) / longitudinal
+                return from_origin * radius / math.atanh(radius)
+
+            budgets.append(
+                limit if loss >= slope_loss(limit)
+                else bisect_increasing(slope_loss, loss, limit)
+            )
+        return budgets
+
+    def shared_budget(loss):
+        return sum(weight * u for (weight, _, _), u in zip(classes, allocation(loss)))
+
+    if not memory:
+        budgets = [0.0] * len(classes)
+    elif memory >= full:
+        budgets = thresholds
+    else:
+        budgets = allocation(bisect_increasing(shared_budget, memory, 1.0))
+    rate = sum(weight * frontier(p, c, u) for (weight, p, c), u in zip(classes, budgets))
+    return rate, budgets
+
+
+def check_tagged_flags(rng):
+    classes = [(0.5, 0.5, 0.20), (0.5, 0.5, 0.80)]
+    target, allocation = tagged_frontier(classes, 0.20)
+    uniform = sum(weight * frontier(p, c, 0.20) for weight, p, c in classes)
+    assert np.allclose(allocation, [0.016009644, 0.383990356], atol=2e-8, rtol=0)
+    assert abs(target - 0.684651323) < 1e-8
+    assert target > uniform
+
+    classes = [(0.5, 0.5, 0.20), (0.5, 0.5, 0.98)]
+    disclosed, _ = tagged_frontier(classes, 0.0)
+    x = sum(weight * c for weight, _, c in classes)
+    z = sum(weight * math.sqrt(1 - c**2) for weight, _, c in classes)
+    concealed = 1 - bloch_entropy(z)
+    concealed_full = bloch_entropy(x) - bloch_entropy(math.hypot(x, z))
+    assert np.allclose(
+        [disclosed, concealed, concealed_full],
+        [0.473644015, 0.267594490, 0.319083260],
+        atol=1e-8, rtol=0,
+    )
+    assert disclosed > concealed_full > concealed
+
+    # Conditional on a fixed tag pattern the flags remain a product, with a
+    # separate prior and overlap at each site.
+    classes = [(1 / 3, 0.17, 0.70), (2 / 3, 0.76, 0.94)]
+    amplitudes = np.kron(flag_amplitudes(0.17, 0.70, 1), flag_amplitudes(0.76, 0.94, 2))
+    for quantum_dim in [1, 2, 3]:
+        rate_bound, _ = tagged_frontier(classes, math.log2(quantum_dim) / 3)
+        for _ in range(20):
+            uncertainty, information = instrument_entropies(amplitudes, quantum_dim, 4, 2, rng)
+            assert 1 - (uncertainty - information) / 3 <= rate_bound + 1e-10
+    print(f"Tagged allocation: {target:.9f} logical qubits/use at memory 0.20 "
+          f"versus {uniform:.9f} with uniform allocation")
+    print(f"Tagged visibility: {disclosed:.9f} without quantum storage versus "
+          f"{concealed:.9f} (tag hidden) and {concealed_full:.9f} (hidden, full storage)")
+    print("60 sampled joint instruments for a heterogeneous, biased three-flag pattern")
 
 
 def check_binomial_bounds():
@@ -156,6 +250,7 @@ def main():
     print(f"{instrument_cases} sampled instruments on up to three flags: "
           f"maximum excess above the bound {excess:.3g}")
     print(f"{check_binomial_bounds()} finite subspace and binomial tail checks")
+    check_tagged_flags(rng)
 
     p, c, memory = .5, .8, .2
     _, _, full_memory = flag_parameters(p, c)
