@@ -1,0 +1,56 @@
+name: Hosted mathematics review
+on:
+  push:
+    branches:
+      - 'merlin/hosted-revision-20261202-*'
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      HOSTED_SOURCE: 'e036976f4b866364fe9ac93f99a16dc4758b9314'
+      HOSTED_PROBE_PAGE: 'README.md'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate the scientific source pin
+        run: |
+          set -euo pipefail
+          [[ "$HOSTED_SOURCE" =~ ^[0-9a-f]{40}$ ]]
+          git merge-base --is-ancestor "$HOSTED_SOURCE" "$GITHUB_SHA"
+          git show -s --format='pinned scientific commit %H%nscientific tree %T' "$HOSTED_SOURCE"
+      - name: Prepare the verified browser dependencies
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/hosted-deps" --no-fund --no-audit playwright@1.56.1 mathjax-full@3.2.1
+          "$RUNNER_TEMP/hosted-deps/node_modules/.bin/playwright" install chromium
+      - name: Probe the representative hosted page
+        run: |
+          set -euo pipefail
+          export NODE_PATH="$RUNNER_TEMP/hosted-deps/node_modules"
+          node .hosted-review/probe_hosted_math.cjs --root . \
+            --repository "$GITHUB_REPOSITORY" --revision "$HOSTED_SOURCE" \
+            --page "$HOSTED_PROBE_PAGE" --output "$RUNNER_TEMP/hosted-probe"
+      - name: Capture all pinned reader-facing Markdown
+        run: |
+          set -euo pipefail
+          export NODE_PATH="$RUNNER_TEMP/hosted-deps/node_modules"
+          node .hosted-review/capture_hosted_math.cjs --root . \
+            --repository "$GITHUB_REPOSITORY" --revision "$HOSTED_SOURCE" \
+            --output "$RUNNER_TEMP/hosted-evidence"
+      - name: Save hosted evidence for source and visual validation
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hosted-mathematics-${{ env.HOSTED_SOURCE }}
+          path: |
+            ${{ runner.temp }}/hosted-probe
+            ${{ runner.temp }}/hosted-evidence
+          if-no-files-found: warn
+          retention-days: 7
