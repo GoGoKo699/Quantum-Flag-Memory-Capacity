@@ -45,3 +45,5 @@ For $`p=0.5`$ and $`c=0.8`$ the flag entropy is about $`0.4690`$ qubits per use.
 | Full coherent rate | 0.4690 | 0.4690 |
 
 The [finite-block account](finite-block.md) quantifies the effects of approximating the asymptotic construction at finite length.
+
+The [tagged extension](tagged-flags.md) uses this curve for each available flag class and determines the optimum under a single shared memory cap.

@@ -308,13 +308,13 @@ The educational anchor is John Watrous’s *The Theory of Quantum Information*. 
 
 **Central question.** How can a protocol use typical-subspace compression under a strict dimension bound?
 
-**Understanding target.** Distinguish the entropy rate from a finite-block dimension. Reserve a positive rate slack for compression at an interior target, then use continuity of the curve to approach the desired clipped rate.
+**Understanding target.** Distinguish the entropy rate from a finite-block dimension. With tags, keep enough slack to fit the rounded compressed size of every typical pattern and account for the probability of an atypical pattern.
 
 **Prerequisites.** [M08](#m08-a-dimension-bound-at-the-memory-cut), [M11](#m11-a-rate-for-protecting-unknown-data), [M21](#m21-the-complete-upper-bound-curve), [M24](#m24-aligning-and-compressing-residual-states).
 
 **Conceptual connection.** This connects a source-coding theorem with an asymptotic storage rate to the allowed dimension at every block size.
 
-**Canonical sources.** [Achievability](../science/achievability.md) · [Watrous §5.3.2](https://cs.uwaterloo.ca/~watrous/TQI/TQI.5.pdf).
+**Canonical sources.** [Achievability](../science/achievability.md) · [Tagged flags](../science/tagged-flags.md#attainment-under-a-hard-dimension-cap) · [Watrous §5.3.2](https://cs.uwaterloo.ca/~watrous/TQI/TQI.5.pdf).
 
 ### M26 The syndrome as a compression bin
 
@@ -368,10 +368,10 @@ The educational anchor is John Watrous’s *The Theory of Quantum Information*. 
 
 **Central question.** Which assumptions, mechanism and converse jointly establish the result?
 
-**Understanding target.** State the independent phase-error and pure-flag model, the timing rule and the error criterion. Explain why the explicit protocol reaches an upper bound that allows joint early flag processing.
+**Understanding target.** State the phase-error model, the timing rule and the error criterion. Explain how the chain rule charges a single shared quantum register when different tag classes use different instruments. Compare the shared-budget optimum with uniform allocation.
 
 **Prerequisites.** [M12](#m12-two-routes-to-the-capacity), [M21](#m21-the-complete-upper-bound-curve), [M27](#m27-recovery-of-an-arbitrary-logical-state), [M28](#m28-finite-blocks-and-decoder-resources), [M29](#m29-explaining-the-numerical-gain).
 
 **Conceptual connection.** The result characterizes asymptotic transmission under the specified memory budget. Finite implementations can be evaluated through their corresponding storage and decoding resources.
 
-**Canonical sources.** [Capacity theorem](../science/capacity.md).
+**Canonical sources.** [Capacity theorem](../science/capacity.md) · [Tagged flags](../science/tagged-flags.md).
