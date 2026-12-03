@@ -28,7 +28,7 @@ The Kraus-resolved conditional residual states are pure for each physical error,
 \le \log_2(4/3)\frac{S(M|Y)}{n}
 \le \log_2(4/3)\frac{\log_2 D_n}{n}.
 ```
-Keeping all flags on a designated fraction of the uses and reading the other flags with the POVM orthogonal to the trine attains this bound for $`0\le q\le1`$ in the asymptotic limit. An orthogonal-trine outcome leaves two equiprobable errors and needs no quantum storage. Each fully retained flag contributes one bit of Holevo information about the raw label. [Trine proof and scope](https://github.com/GoGoKo699/Quantum-Trine-Flag-Capacity/blob/9642fbb6d9d087a9602994ab4cb987ec6859c6b5/science/memory-converse.md)
+Keeping all flags on a designated fraction of the uses and reading the other flags with the POVM orthogonal to the trine attains this bound for $`0\le q\le1`$ in the asymptotic limit. An orthogonal-trine outcome leaves two equiprobable errors and needs no quantum storage. Each fully retained flag contributes one bit of Holevo information about the raw label. [Trine proof and scope](https://github.com/GoGoKo699/Quantum-Trine-Flag-Capacity/blob/8f48d497fd65fcda8f29d76c0a43340ede6b9742/science/memory-converse.md)
 
 ## Why the encoded question is separate
 
