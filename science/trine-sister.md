@@ -8,7 +8,7 @@ The phase and trine models use the same receiver timing. The early instrument ca
 | Flag states | Two pure states with overlap $`c`$ | Three pure equatorial states with squared pairwise overlap $`1/4`$ |
 | Immediate flag readout | Capacity $`C(0)`$ given by the binary theorem | Zero capacity by the shared-flag extension |
 | Full flag access | Capacity $`1-h_2(p)+\chi`$ | Capacity $`\log_2(4/3)`$ |
-| Interior memory | The exact capacity strictly exceeds endpoint time-sharing for $`0<p,c<1`$ and $`0<q<\chi`$ | The raw error-string hashing rate equals endpoint time-sharing. Encoded inputs require a separate analysis. |
+| Interior memory | The exact capacity strictly exceeds endpoint time-sharing for $`0\lt p,c\lt1`$ and $`0\lt q\lt \chi`$ | The raw error-string hashing rate equals endpoint time-sharing. Encoded inputs require a separate analysis. |
 
 ## An entropy bound on the raw error string
 
