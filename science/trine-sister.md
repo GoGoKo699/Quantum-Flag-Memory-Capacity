@@ -12,7 +12,7 @@ The phase and trine models use the same receiver timing. The early instrument ca
 
 ## An entropy bound on the raw error string
 
-Whenever each early outcome has one Kraus operator $`K_y`$, the equatorial trine's maximally mixed flag average makes the outcome probability $`\operatorname{Tr}(K_y^\dagger K_y)/2^n`$. Normalize $`K_y^\dagger K_y`$ to a state $`\tau_y`$. The trine POVM with effects $`(2/3)|f_j\rangle\langle f_j|`$, applied site by site to $`\tau_y`$, gives the conditional raw error distribution $`E^n|Y=y`$. The entropy of $`\tau_y`$ equals the entropy of the average residual quantum state for this outcome. Refining a multi-Kraus outcome to include its Kraus index preserves the memory dimension and can only improve the decoder's side information.
+Whenever each early outcome has one Kraus operator $`K_y`$, the equatorial trine's maximally mixed flag average makes the outcome probability $`\mathrm{Tr}(K_y^\dagger K_y)/2^n`$. Normalize $`K_y^\dagger K_y`$ to a state $`\tau_y`$. The trine POVM with effects $`(2/3)|f_j\rangle\langle f_j|`$, applied site by site to $`\tau_y`$, gives the conditional raw error distribution $`E^n|Y=y`$. The entropy of $`\tau_y`$ equals the entropy of the average residual quantum state for this outcome. Refining a multi-Kraus outcome to include its Kraus index preserves the memory dimension and can only improve the decoder's side information.
 
 For a one-qubit state $`\tau`$, the trine POVM $`T`$ obeys
 ```math
@@ -28,7 +28,7 @@ The Kraus-resolved conditional residual states are pure for each physical error,
 \le \log_2(4/3)\frac{S(M|Y)}{n}
 \le \log_2(4/3)\frac{\log_2 D_n}{n}.
 ```
-Keeping all flags on a designated fraction of the uses and reading the other flags with the POVM orthogonal to the trine attains this bound for $`0\le q\le1`$ in the asymptotic limit. An orthogonal-trine outcome leaves two equiprobable errors and needs no quantum storage. Each fully retained flag contributes one bit of Holevo information about the raw label. [Trine proof and scope](https://github.com/GoGoKo699/Quantum-Trine-Flag-Capacity/blob/8f48d497fd65fcda8f29d76c0a43340ede6b9742/science/memory-converse.md)
+Keeping all flags on a designated fraction of the uses and reading the other flags with the POVM orthogonal to the trine attains this bound for $`0\le q\le1`$ in the asymptotic limit. An orthogonal-trine outcome leaves two equiprobable errors and needs no quantum storage. Each fully retained flag contributes one bit of Holevo information about the raw label. [Trine proof and scope](https://github.com/GoGoKo699/Quantum-Trine-Flag-Capacity/blob/9642fbb6d9d087a9602994ab4cb987ec6859c6b5/science/memory-converse.md)
 
 ## Why the encoded question is separate
 
