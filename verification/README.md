@@ -13,4 +13,6 @@ For [tagged flags](../science/tagged-flags.md), it checks the optimal two-class 
 
 For uniform phase errors and overlap $`0.8`$, the computed rate at $`0.20`$ retained flag qubits per use is $`0.380322417`$. The immediate measurement and endpoint time-sharing rates are $`0.278071905`$ and $`0.359490021`$, respectively.
 
+The [trine sister’s checks](https://github.com/GoGoKo699/Quantum-Trine-Flag-Capacity/tree/main/verification) reproduce a separate raw-hashing bound and stabilizer examples for uniform $X,Y,Z$ noise. Compare the values under the common memory timing rule in the [science comparison](../science/trine-sister.md).
+
 The [proof](../science/converse.md) establishes the converse for every instrument in the model. The sampled instruments check numerical identities and inequalities on the tested instances.

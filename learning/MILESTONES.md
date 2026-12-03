@@ -360,9 +360,9 @@ The educational anchor is John Watrous’s *The Theory of Quantum Information*. 
 
 **Prerequisites.** [M21](#m21-the-complete-upper-bound-curve), [M23](#m23-from-desired-states-to-physical-effects), [M27](#m27-recovery-of-an-arbitrary-logical-state).
 
-**Conceptual connection.** The equal-budget comparison isolates the benefit of keeping some quantum information from each flag.
+**Conceptual connection.** The equal-budget comparison isolates the benefit of keeping some quantum information from each flag. Repeat the comparison for equatorial trine flags at $q=1/2$. Derive the exact raw-hashing ceiling $\tfrac12\log_2(4/3)$ and identify which conditional entropy changes when the encoder merges physical errors in a stabilizer coset.
 
-**Canonical sources.** [Capacity theorem](../science/capacity.md).
+**Canonical sources.** [Capacity theorem](../science/capacity.md) · [Equatorial trine comparison](../science/trine-sister.md).
 
 ### M30 The memory–capacity statement
 

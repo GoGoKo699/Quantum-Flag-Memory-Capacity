@@ -10,6 +10,7 @@
 - [Achieving the curve](science/achievability.md)
 - [Finite-block resources](science/finite-block.md)
 - [Tagged flags and optimal allocation of shared memory](science/tagged-flags.md)
+- [Equatorial trine sister and its raw-hashing ceiling](science/trine-sister.md)
 - [Scientific attribution and comparisons](science/related-work.md)
 
 ## Learning and verification
