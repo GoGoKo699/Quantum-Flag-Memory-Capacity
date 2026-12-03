@@ -57,6 +57,10 @@ Compress the residual block after recording the outcome labels. Once the syndrom
 
 Time-sharing reaches the same memory budget by using the full-information strategy on about $`0.20/0.46900`$ of the sites. The weak measurement uses a small quantum contribution from every site. The strict concavity of the capacity curve gives the better rate at the same storage cost. The comparison concerns asymptotic rates for ideal storage and decoder operations. [Capacity theorem](../science/capacity.md) · [Finite-block resources](../science/finite-block.md)
 
+## Compare phase flags with trine flags
+
+Use the instrument formalism from Chapter 2 and the entropy chain rule from Chapter 5 on the [trine comparison](../science/trine-sister.md). Normalize a trine instrument effect and view it as a state. The product trine POVM on that state gives the posterior physical error string, while the state’s entropy gives the conditional residual memory cost. Derive the one-qubit entropy inequality and tensorize it by conditioning on earlier POVM outcomes. Then use Chapter 8 to compare the maximally mixed physical input with a maximally mixed stabilizer code. The raw error label in the first calculation becomes a logical Pauli coset conditioned on the syndrome in the second calculation.
+
 ## Follow the complete route
 
 In the [tagged extension](../science/tagged-flags.md), the classical tag identifies an ensemble and is available at both sides of the receiver's compression step. Apply Watrous's entropy chain rules to the error string conditioned on the entire tag string. The mean conditional Holevo information uses a single dimension budget even when the instruments differ by class. For the attaining construction, apply quantum source compression separately within each class and use a single syndrome whose decoder knows the tags.
