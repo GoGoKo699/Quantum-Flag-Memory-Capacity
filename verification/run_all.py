@@ -225,6 +225,8 @@ def check_binomial_bounds():
 
 
 def main():
+    from pair_bound import check_pair_bound
+    check_pair_bound()
     rng = np.random.default_rng(2726)
     effect_error, excess = 0.0, 0.0
     effect_cases, instrument_cases = 0, 0

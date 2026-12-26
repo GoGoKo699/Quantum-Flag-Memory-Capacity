@@ -362,7 +362,9 @@ The educational anchor is John Watrous’s *The Theory of Quantum Information*. 
 
 **Conceptual connection.** The equal-budget comparison isolates the benefit of keeping some quantum information from each flag. Repeat the comparison for equatorial trine flags at $q=1/2$. Derive the exact raw-hashing ceiling $\tfrac12\log_2(4/3)$ and identify which conditional entropy changes when the encoder merges physical errors in a stabilizer coset.
 
-**Canonical sources.** [Capacity theorem](../science/capacity.md) · [Equatorial trine comparison](../science/trine-sister.md).
+For a single noisy pair flag, derive the four-branch reduction and explain why a common early measurement and a triangle-free graph give a bound even above visibility one half. Identify which step in the rate proof would require an independent block of flags.
+
+**Canonical sources.** [Capacity theorem](../science/capacity.md) · [Equatorial trine comparison](../science/trine-sister.md) · [Noisy pair flags](../science/noisy-pair.md).
 
 ### M30 The memory–capacity statement
 

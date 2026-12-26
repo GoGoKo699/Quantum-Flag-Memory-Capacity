@@ -66,3 +66,7 @@ Use the instrument formalism from Chapter 2 and the entropy chain rule from Chap
 In the [tagged extension](../science/tagged-flags.md), the classical tag identifies an ensemble and is available at both sides of the receiver's compression step. Apply Watrous's entropy chain rules to the error string conditioned on the entire tag string. The mean conditional Holevo information uses a single dimension budget even when the instruments differ by class. For the attaining construction, apply quantum source compression separately within each class and use a single syndrome whose decoder knows the tags.
 
 The [30 milestones](MILESTONES.md) connect this example to the exact capacity for biased error priors. Follow the [converse](../science/converse.md) for the arbitrary joint early processor bound and the [achievability proof](../science/achievability.md) for the attaining instrument and code.
+
+## A filter before one syndrome
+
+Use §§2.2–2.3 to refine a qubit instrument and move its polar unitary through isotropic noise. In §3.1.2 take each ensemble element to be a sum of unnormalized states over a logical class. Check that division by the branch probability would change the all-trial objective unless the same weight is restored. The [finite comparison](../science/noisy-pair.md) uses a common parent measurement at visibility one half to bound how much signal can remain perpendicular to a nearly classical axis.

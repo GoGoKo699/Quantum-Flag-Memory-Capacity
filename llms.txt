@@ -13,6 +13,8 @@
 - [Equatorial trine sister and its raw-hashing ceiling](science/trine-sister.md)
 - [Scientific attribution and comparisons](science/related-work.md)
 
+- [One noisy residual qubit](science/noisy-pair.md) gives a finite logical-fidelity bound. The exact optimum at the direct crossing remains open.
+
 ## Learning and verification
 
 - [Learning guide](learning/README.md)
