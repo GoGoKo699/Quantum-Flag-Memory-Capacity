@@ -14,3 +14,7 @@ The decoder receives a nonorthogonal flag for each phase error. It must process 
 | Which ideas and results does the proof inherit? | [Related work](related-work.md) |
 
 The proof concerns an ideal phase-only channel with independent uses, known conditional pure flags and noiseless processing. Its converse allows arbitrary encoders, joint flag compressors and final decoders under the stated timing and memory constraints. The tagged model allows the error probability and the flag ensemble to depend on the received classical tag.
+
+## A single noisy memory
+
+[Noisy pair flags](noisy-pair.md) applies the instrument model to a different objective. Derive the four-branch reduction and the fidelity bound for one stored qubit before the five-qubit syndrome arrives.

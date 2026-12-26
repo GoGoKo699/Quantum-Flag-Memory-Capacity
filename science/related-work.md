@@ -25,3 +25,7 @@ Barnum, Hayden, Jozsa and Winter show that a blind compressor with free classica
 Farber and Gour study how classical communication saves quantum storage at fixed single-shot reconstruction error. Wolff and colleagues give worst-case obstructions to small-dimensional compression that preserves quantum mutual information. The capacity formula here concerns a fixed independent binary pure-state ensemble, with free classical output, a hard quantum dimension cap, and access to the data syndrome after compression. [Farber and Gour](https://arxiv.org/abs/2610.14785) · [Wolff et al.](https://arxiv.org/abs/2611.28361)
 
 [BibTeX entries](../references/references.bib)
+
+## Postmeasurement information and noise
+
+[Ballester, Wehner and Winter](https://arxiv.org/abs/quant-ph/0608014) study discrimination with later information and bounded quantum storage. [Renner](https://arxiv.org/abs/2309.12290) provides a common measurement for qubit effects at visibility one half. For the [fixed-code comparison](noisy-pair.md), the monitor designs ten states and the later syndrome specifies a partition. The reward graph and transverse second moment extend immediate optimality to 17/33 for this particular task.

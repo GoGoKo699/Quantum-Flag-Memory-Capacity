@@ -27,9 +27,11 @@ Here $`C(q)`$ counts logical qubits per channel use at vanishing error. For $`0\
 
 A classical tag can identify which pure-state flag ensemble reached the receiver. The [tagged capacity theorem](science/tagged-flags.md) gives the exact allocation of a shared quantum memory across these classes, even when the sender cannot see the tags. For equally likely classes with overlaps 0.20 and 0.98 and fair errors, the receiver with tags and zero quantum storage can transmit 0.47364 logical qubits per use. With the same flags and the tags hidden, even unlimited storage gives only 0.31908 logical qubits per use.
 
-## Sister project
+## Sister projects
 
 [Quantum-Trine-Flag-Capacity](https://github.com/GoGoKo699/Quantum-Trine-Flag-Capacity) applies the same memory cut to uniform $X,Y,Z$ errors with equatorial trine flags. Raw error-string hashing in that model reaches exactly $q\log_2(4/3)$ for $0\le q\le 1$. The [comparison](science/trine-sister.md) follows the entropy argument and the search for encoded gains at $q=1/2$.
+
+[Quantum-Singleton-Metadata-Cost](https://github.com/GoGoKo699/Quantum-Singleton-Metadata-Cost) supplies a fixed five-qubit code with ten possible pair flags. We apply the early instrument here to one noisy residual qubit. [Immediate readout remains optimal](science/noisy-pair.md) through Bloch shrinkage 17/33, even with unlimited classical memory. At the direct-storage crossing the optimal fidelity lies between 0.5125 and 0.522792. A strict gain there remains open.
 
 ## Read the science
 
